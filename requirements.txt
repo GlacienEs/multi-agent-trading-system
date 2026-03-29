@@ -29,3 +29,9 @@ beautifulsoup4
 # For notebook-specific functionality and visualization
 ipython
 pygraphviz
+
+# SaaS additions
+streamlit
+python-dotenv
+stripe
+bcrypt
