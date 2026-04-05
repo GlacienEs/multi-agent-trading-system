@@ -29,3 +29,8 @@ beautifulsoup4
 # For notebook-specific functionality and visualization
 ipython
 pygraphviz
+
+# Testing
+pytest
+pytest-cov
+pytest-mock
