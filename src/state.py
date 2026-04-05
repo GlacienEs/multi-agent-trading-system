@@ -1,4 +1,4 @@
-from typing import Annotated, Sequence, List
+from typing import Annotated, Literal, Sequence, List
 from typing_extensions import TypedDict
 from langgraph.graph import MessagesState
 
@@ -26,7 +26,25 @@ class RiskDebateState(TypedDict):
 
 
 class AgentState(MessagesState):
+    # --- Market mode ---
+    # "stocks" : long-term equity investment pipeline
+    # "forex"  : active currency trading pipeline
+    mode: Literal["stocks", "forex"]
+
+    # Generic asset identifier:
+    #   stocks mode → ticker symbol, e.g. "AAPL"
+    #   forex mode  → currency pair,  e.g. "EUR/USD"
+    asset: str
+
+    # Investment horizon:
+    #   "long"     → stocks (days / weeks)
+    #   "intraday" → forex  (minutes / hours)
+    #   "swing"    → forex  (1–5 days)
+    timeframe: Literal["long", "intraday", "swing"]
+
+    # Legacy field kept for backward compatibility with notebook code
     company_of_interest: str
+
     trade_date: str
     sender: str
     market_report: str
